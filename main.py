@@ -1,8 +1,8 @@
 """The Hundred-Play Pitch Jam - make.fun entry.
 
 Writes a four-line pitch for an original game idea to /output/entry.txt.
-Counts (verified by hand): 599 characters total (four lines joined with
-three newline separators, no trailing newline) and 108 words.
+Counts (verified by running the module): 598 characters total (four lines joined with
+three newline separators, no trailing newline) and 109 words.
 Gate requires 1-800 characters; task requires at most 120 words.
 """
 
@@ -19,7 +19,8 @@ PITCH = "\n".join(PITCH_LINES)
 
 
 def main():
-    # Gate checks: 1-800 characters, at most 120 words.
+    # Gate checks: 1-800 characters, at most 120 words, exactly 4 lines.
+    assert len(PITCH_LINES) == 4, f"pitch must be 4 lines, got {len(PITCH_LINES)}"
     assert 1 <= len(PITCH) <= 800, f"character count out of range: {len(PITCH)}"
     word_count = len(PITCH.split())
     assert word_count <= 120, f"word count out of range: {word_count}"
